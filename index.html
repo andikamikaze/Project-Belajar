@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pusat belajar bahasa: Mandarin, Korea, Jepang, dan Inggris. Pilih modul untuk mulai belajar.">
+  <title>Project Bahasa — Pusat Belajar</title>
+  <style>
+    :root{--bg:#F7F5EE;--card:#fff;--ink:#1C2A21;--mut:#66766A;--line:#E4E6DA;--accent:#2E4636;--accent2:#B4553C;}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#FBFAF4,var(--bg));color:var(--ink);min-height:100vh;padding:40px 20px}
+    .wrap{max-width:980px;margin:0 auto}
+    .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+    h1{font-size:clamp(28px,5vw,48px);line-height:1.1;letter-spacing:-.03em;margin-bottom:12px}
+    h1 span{color:var(--accent2)}
+    p.lead{color:var(--mut);font-size:16px;max-width:62ch;line-height:1.7}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px}
+    .card{display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(28,42,33,.04),0 8px 24px rgba(28,42,33,.04);transition:transform .18s,box-shadow .18s,border-color .18s}
+    .card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 30px rgba(28,42,33,.10);border-color:#C9D4C3;outline:none}
+    .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:28px;font-weight:700}
+    .zh .icon{background:#F7E8E1;color:#B4553C}.ko .icon{background:#FDEEE3;color:#C0562B}.ja .icon{background:#F8EDE4;color:#B8674E}.en .icon{background:#E8EEE1;color:#2D6248}
+    .card h2{font-size:20px;line-height:1.2}
+    .card p{font-size:14px;color:var(--mut);line-height:1.6;flex:1}
+    .cta{font-size:13px;font-weight:700;color:var(--accent);margin-top:4px}
+    footer{margin-top:36px;color:var(--mut);font-size:13px}
+    code{background:#ECEFE6;padding:2px 6px;border-radius:6px;font-size:.95em}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">Project Bahasa</div>
+    <h1>Pilih ruang <span>belajar</span>.</h1>
+    <p class="lead">Empat modul belajar bahasa statis dalam satu tempat. Pilih bahasa yang ingin kamu pelajari — progres tersimpan di browser perangkatmu.</p>
+
+    <nav class="grid" aria-label="Pilih modul bahasa">
+      <a class="card zh" href="./Mandarin.html" data-app="mandarin">
+        <div class="icon" aria-hidden="true">言</div>
+        <h2>Mandarin</h2>
+        <p>HSK 1–6, TOCFL, kosakata, tata bahasa, dialog, latihan, dan mock test.</p>
+        <div class="cta">Buka Mandarin →</div>
+      </a>
+      <a class="card ko" href="./Korea.html" data-app="korea">
+        <div class="icon" aria-hidden="true">한</div>
+        <h2>Korea</h2>
+        <p>Hangul, TOPIK, EPS-TOPIK, kosakata audio, tata bahasa, dan mock test.</p>
+        <div class="cta">Buka Korea →</div>
+      </a>
+      <a class="card ja" href="./Jepang.html" data-app="jepang">
+        <div class="icon" aria-hidden="true">日</div>
+        <h2>Jepang</h2>
+        <p>JLPT N5–N1, JFT, kana, kanji, kosakata, tata bahasa, dan mock test.</p>
+        <div class="cta">Buka Jepang →</div>
+      </a>
+      <a class="card en" href="./Inggris.html" data-app="inggris">
+        <div class="icon" aria-hidden="true">A</div>
+        <h2>Inggris</h2>
+        <p>CEFR A1–C2, latihan skill, kosakata, IELTS/TOEFL mock test, dan progres.</p>
+        <div class="cta">Buka Inggris →</div>
+      </a>
+    </nav>
+
+    <footer>Tip: gunakan <code>?to=Mandarin.html</code> untuk redirect langsung saat deploy.</footer>
+  </main>
+  <script>
+    (function () {
+      var to = new URLSearchParams(location.search).get('to');
+      var allowed = ['Mandarin.html', 'Korea.html', 'Jepang.html', 'Inggris.html'];
+      if (allowed.indexOf(to) !== -1) location.replace('./' + to);
+    })();
+  </script>
+</body>
+</html>
