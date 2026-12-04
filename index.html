@@ -3,69 +3,322 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pusat belajar bahasa: Mandarin, Korea, Jepang, dan Inggris. Pilih modul untuk mulai belajar.">
-  <title>Project Bahasa — Pusat Belajar</title>
-  <style>
-    :root{--bg:#F7F5EE;--card:#fff;--ink:#1C2A21;--mut:#66766A;--line:#E4E6DA;--accent:#2E4636;--accent2:#B4553C;}
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#FBFAF4,var(--bg));color:var(--ink);min-height:100vh;padding:40px 20px}
-    .wrap{max-width:980px;margin:0 auto}
-    .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
-    h1{font-size:clamp(28px,5vw,48px);line-height:1.1;letter-spacing:-.03em;margin-bottom:12px}
-    h1 span{color:var(--accent2)}
-    p.lead{color:var(--mut);font-size:16px;max-width:62ch;line-height:1.7}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px}
-    .card{display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(28,42,33,.04),0 8px 24px rgba(28,42,33,.04);transition:transform .18s,box-shadow .18s,border-color .18s}
-    .card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 30px rgba(28,42,33,.10);border-color:#C9D4C3;outline:none}
-    .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:28px;font-weight:700}
-    .zh .icon{background:#F7E8E1;color:#B4553C}.ko .icon{background:#FDEEE3;color:#C0562B}.ja .icon{background:#F8EDE4;color:#B8674E}.en .icon{background:#E8EEE1;color:#2D6248}
-    .card h2{font-size:20px;line-height:1.2}
-    .card p{font-size:14px;color:var(--mut);line-height:1.6;flex:1}
-    .cta{font-size:13px;font-weight:700;color:var(--accent);margin-top:4px}
-    footer{margin-top:36px;color:var(--mut);font-size:13px}
-    code{background:#ECEFE6;padding:2px 6px;border-radius:6px;font-size:.95em}
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <div class="eyebrow">Project Bahasa</div>
-    <h1>Pilih ruang <span>belajar</span>.</h1>
-    <p class="lead">Empat modul belajar bahasa statis dalam satu tempat. Pilih bahasa yang ingin kamu pelajari — progres tersimpan di browser perangkatmu.</p>
-
-    <nav class="grid" aria-label="Pilih modul bahasa">
-      <a class="card zh" href="./Mandarin.html" data-app="mandarin">
-        <div class="icon" aria-hidden="true">言</div>
-        <h2>Mandarin</h2>
-        <p>HSK 1–6, TOCFL, kosakata, tata bahasa, dialog, latihan, dan mock test.</p>
-        <div class="cta">Buka Mandarin →</div>
-      </a>
-      <a class="card ko" href="./Korea.html" data-app="korea">
-        <div class="icon" aria-hidden="true">한</div>
-        <h2>Korea</h2>
-        <p>Hangul, TOPIK, EPS-TOPIK, kosakata audio, tata bahasa, dan mock test.</p>
-        <div class="cta">Buka Korea →</div>
-      </a>
-      <a class="card ja" href="./Jepang.html" data-app="jepang">
-        <div class="icon" aria-hidden="true">日</div>
-        <h2>Jepang</h2>
-        <p>JLPT N5–N1, JFT, kana, kanji, kosakata, tata bahasa, dan mock test.</p>
-        <div class="cta">Buka Jepang →</div>
-      </a>
-      <a class="card en" href="./Inggris.html" data-app="inggris">
-        <div class="icon" aria-hidden="true">A</div>
-        <h2>Inggris</h2>
-        <p>CEFR A1–C2, latihan skill, kosakata, IELTS/TOEFL mock test, dan progres.</p>
-        <div class="cta">Buka Inggris →</div>
-      </a>
-    </nav>
-
-    <footer>Tip: gunakan <code>?to=Mandarin.html</code> untuk redirect langsung saat deploy.</footer>
-  </main>
+  <meta name="description" content="RuangBelajar — portal belajar bahasa. Pilih modul Mandarin, Korea, Jepang, atau Inggris dan mulai belajar.">
+  <title>RuangBelajar — Portal Belajar Bahasa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     (function () {
       var to = new URLSearchParams(location.search).get('to');
       var allowed = ['Mandarin.html', 'Korea.html', 'Jepang.html', 'Inggris.html'];
       if (allowed.indexOf(to) !== -1) location.replace('./' + to);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fcfbff;
+      --bg-soft: #f1eaff;
+      --surface: #ffffff;
+      --surface-soft: #faf6ff;
+      --ink: #24183d;
+      --muted: #574963;
+      --muted-2: #534564;
+      --purple: #653cb7;
+      --purple-dark: #512993;
+      --purple-deep: #573299;
+      --line: #ede8f5;
+      --line-2: #e3dbea;
+      --line-3: #d9cfe7;
+      --pill-line: #ddd3e8;
+      --hero-badge-line: #d8c8f3;
+      --shadow: 0 10px 28px rgba(36, 24, 61, 0.08);
+      --radius: 16px;
+      --radius-lg: 32px;
+      --container: 1120px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    img, svg { display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: 0; padding: 0; margin: 0; }
+    p, h1, h2, h3 { margin: 0; }
+    code { background: #efe8fb; padding: 2px 6px; border-radius: 6px; font-size: 0.92em; }
+
+    :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+      outline: 2px solid var(--purple);
+      outline-offset: 2px;
+    }
+
+    .container { width: min(100% - 40px, var(--container)); margin-inline: auto; }
+
+    /* Header */
+    .site-header { border-bottom: 1px solid var(--line); background: var(--surface); }
+    .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--purple); color: #fff; font-size: 1rem; flex: 0 0 auto; }
+    .nav-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 12px; border-radius: 999px; font-size: 0.875rem; font-weight: 700; color: var(--purple-deep); }
+    .nav-link:hover { background: #f3edff; }
+
+    /* Hero */
+    .hero { margin-top: 28px; display: grid; gap: 28px; align-items: center; overflow: hidden; padding: 36px 24px; border-radius: var(--radius-lg); background: var(--bg-soft); }
+    .badge { display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--hero-badge-line); background: var(--surface-soft); color: var(--purple-deep); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .badge-star { color: var(--purple); font-size: 0.85rem; line-height: 1; }
+    .hero h1 { margin-top: 20px; font-size: clamp(2.55rem, 6vw, 4.25rem); line-height: 1.02; font-weight: 800; letter-spacing: -0.055em; max-width: 760px; }
+    .hero h1 .accent { display: block; color: var(--purple); }
+    .hero-lead { margin-top: 20px; max-width: 34rem; font-size: 1rem; line-height: 1.75; color: var(--muted-2); }
+    .cta { margin-top: 24px; display: inline-flex; align-items: center; gap: 16px; min-height: 48px; padding: 0 20px; border-radius: 12px; background: var(--purple); color: #fff; font-size: 0.875rem; font-weight: 700; transition: background-color 0.18s ease, transform 0.18s ease; }
+    .cta:hover { background: var(--purple-dark); }
+    .cta:active { transform: translateY(1px); }
+    .hero-art { width: min(100%, 410px); margin-inline: auto; }
+
+    /* Library */
+    .library { padding-block: 48px 56px; scroll-margin-top: 24px; }
+    .library-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; }
+    .section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; color: var(--purple); text-transform: uppercase; }
+    .library h2 { margin-top: 8px; font-size: clamp(1.875rem, 4vw, 2.25rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; }
+    .section-lead { margin-top: 8px; font-size: 0.875rem; color: var(--muted); }
+
+    .search-wrap { width: 100%; }
+    .search { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; border: 1px solid var(--line-3); border-radius: 12px; background: var(--surface); color: #4f425f; }
+    .search:focus-within { border-color: #b89be3; box-shadow: 0 0 0 3px rgba(101, 60, 183, 0.12); }
+    .search svg { flex: 0 0 auto; color: #5a4a6b; }
+    .search input { width: 100%; min-width: 0; border: 0; background: transparent; padding: 10px 0; font-size: 0.875rem; outline: none; }
+    .search input::placeholder { color: #64566f; }
+    .search input:focus-visible { outline: none; }
+
+    .filters { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .filter-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--pill-line); background: var(--surface); color: #534464; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease; }
+    .filter-btn:hover { background: var(--bg-soft); }
+    .filter-btn[aria-pressed="true"] { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .filter-btn[aria-pressed="true"]:hover { background: var(--purple-dark); border-color: var(--purple-dark); }
+
+    .result-count { margin-top: 20px; font-size: 0.875rem; color: var(--muted); }
+    .cards { margin-top: 12px; display: grid; gap: 16px; grid-template-columns: 1fr; }
+    .card { display: flex; flex-direction: column; padding: 20px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--surface); min-height: 100%; transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease; }
+    .card:hover { border-color: #a17bdc; box-shadow: var(--shadow); transform: translateY(-2px); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .card-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; font-weight: 800; flex: 0 0 auto; }
+    .card-arrow { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; background: #f6f1fc; color: var(--purple); font-size: 1rem; flex: 0 0 auto; transition: background-color 0.18s ease; }
+    .card:hover .card-arrow { background: #e9dcfd; }
+    .card-cat { margin-top: 16px; font-size: 0.75rem; font-weight: 700; color: var(--purple); letter-spacing: 0.01em; }
+    .card h3 { margin-top: 4px; font-size: 1.125rem; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
+    .card p { margin-top: 6px; font-size: 0.875rem; line-height: 1.7; color: var(--muted); }
+
+    .empty { margin-top: 16px; padding: 32px 20px; border-radius: 16px; border: 1px dashed #cdbce1; background: #fcfaff; text-align: center; color: var(--muted); }
+    .empty p { margin: 0; }
+    .reset-btn { margin-top: 8px; min-height: 44px; padding: 0 8px; color: var(--purple-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .reset-btn:hover { color: var(--purple-dark); }
+
+    /* Footer */
+    .site-footer { border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding-block: 24px; font-size: 0.875rem; color: var(--muted); }
+    .footer-brand { font-weight: 800; color: var(--ink); }
+    .footer-note { color: var(--muted); }
+
+    @media (min-width: 640px) {
+      .container { width: min(100% - 64px, var(--container)); }
+      .hero { padding: 40px 44px; }
+      .search-wrap { width: min(100%, 288px); }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; padding: 44px 56px; }
+      .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="site-nav container" aria-label="Navigasi utama">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>RuangBelajar</span>
+      </a>
+      <a href="#pustaka" class="nav-link">Pustaka <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Pengantar">
+      <div class="hero-copy">
+        <span class="badge"><span class="badge-star" aria-hidden="true">✦</span> Portal Belajar</span>
+        <h1>Mau belajar bahasa <span class="accent">apa hari ini?</span></h1>
+        <p class="hero-lead">Empat modul belajar bahasa dalam satu tempat. Pilih Mandarin, Korea, Jepang, atau Inggris — lalu mulai dari level yang paling pas untukmu.</p>
+        <a href="#pustaka" class="cta">Jelajahi modul <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 290" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="" focusable="false">
+          <circle cx="221" cy="147" r="117" fill="#e8e0ff"/>
+          <circle cx="221" cy="147" r="135" stroke="#cfc0f5" stroke-dasharray="4 8"/>
+          <ellipse cx="221" cy="237" rx="128" ry="13" fill="#d7c7fa"/>
+          <path d="M89 126 209 145 341 116 354 213 219 242 77 215Z" fill="#503398" stroke="#251647" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M101 105Q163 94 216 134Q273 86 330 96L344 205Q275 193 218 232Q154 199 88 206Z" fill="#fffcf5" stroke="#251647" stroke-width="3" stroke-linejoin="round"/>
+          <path d="m216 135 2 97M119 133q40-3 76 17m-79 2q40-3 79 17m-82 2q40-3 82 17m42-34q36-24 75-24m-74 44q36-24 77-24m-76 44q36-23 78-24" stroke="#8d72c5" stroke-width="3" stroke-linecap="round"/>
+          <path d="M270 105q10-5 22-8l5 54-13-6-10 12z" fill="#ffc365" stroke="#251647" stroke-width="2"/>
+          <path d="M218 21q3 22 24 26-21 4-24 26-4-22-24-26 20-4 24-26Z" fill="#ffc365" stroke="#251647" stroke-width="2"/>
+          <path d="M86 57v28M72 71h28M359 141v23m-12-12h24" stroke="#7855c0" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="326" cy="51" r="6" fill="#ae87f0"/>
+          <circle cx="63" cy="172" r="5" fill="#ffc365"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="pustaka" class="library" aria-labelledby="pustaka-title">
+      <div class="library-head">
+        <div>
+          <div class="section-label">Direktori Modul</div>
+          <h2 id="pustaka-title">Pustaka modul</h2>
+          <p class="section-lead">Cari modul bahasa atau jelajahi berdasarkan kategori.</p>
+        </div>
+        <div class="search-wrap">
+          <label class="search" for="module-search">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="10.5" cy="10.5" r="6.5"/>
+              <path d="m16 16 5 5"/>
+            </svg>
+            <input id="module-search" type="search" placeholder="Cari modul..." aria-label="Cari modul" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+      </div>
+
+      <div class="filters" aria-label="Filter kategori">
+        <button type="button" class="filter-btn" data-category="Semua" aria-pressed="true">Semua</button>
+        <button type="button" class="filter-btn" data-category="Asia Timur" aria-pressed="false">Asia Timur</button>
+        <button type="button" class="filter-btn" data-category="Inggris" aria-pressed="false">Inggris</button>
+      </div>
+
+      <p class="result-count" id="result-count" aria-live="polite">4 modul</p>
+
+      <div class="cards" id="module-grid">
+        <a class="card" href="./Mandarin.html" data-category="Asia Timur" data-search="mandarin asia timur hsk 1-6 toefl tocfl kosakata tata bahasa dialog latihan mock test">
+          <div class="card-top">
+            <span class="card-icon" style="background:#f7e8e1;color:#b4553c" aria-hidden="true">言</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="card-cat">Asia Timur</div>
+          <h3>Mandarin</h3>
+          <p>HSK 1–6, TOCFL, kosakata, tata bahasa, dialog, latihan, dan mock test.</p>
+        </a>
+        <a class="card" href="./Korea.html" data-category="Asia Timur" data-search="korea asia timur hangul topik eps-topik kosakata audio tata bahasa mock test">
+          <div class="card-top">
+            <span class="card-icon" style="background:#fdeee3;color:#c0562b" aria-hidden="true">한</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="card-cat">Asia Timur</div>
+          <h3>Korea</h3>
+          <p>Hangul, TOPIK, EPS-TOPIK, kosakata audio, tata bahasa, dan mock test.</p>
+        </a>
+        <a class="card" href="./Jepang.html" data-category="Asia Timur" data-search="jepang asia timur jlpt n5-n1 jft kana kanji kosakata tata bahasa mock test">
+          <div class="card-top">
+            <span class="card-icon" style="background:#f8ede4;color:#b8674e" aria-hidden="true">日</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="card-cat">Asia Timur</div>
+          <h3>Jepang</h3>
+          <p>JLPT N5–N1, JFT, kana, kanji, kosakata, tata bahasa, dan mock test.</p>
+        </a>
+        <a class="card" href="./Inggris.html" data-category="Inggris" data-search="inggris english cefr a1-c2 latihan skill kosakata ielts toefl mock test progres">
+          <div class="card-top">
+            <span class="card-icon" style="background:#e8eee1;color:#2d6248" aria-hidden="true">A</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="card-cat">Inggris</div>
+          <h3>Inggris</h3>
+          <p>CEFR A1–C2, latihan skill, kosakata, IELTS/TOEFL mock test, dan progres.</p>
+        </a>
+      </div>
+
+      <div class="empty" id="empty-state" hidden>
+        <p>Tidak ada modul yang cocok.</p>
+        <button type="button" class="reset-btn" id="reset-search">Reset pencarian</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <div class="footer-brand">✦ RuangBelajar</div>
+      <div class="footer-note">Progres tersimpan di browser perangkatmu. <span aria-hidden="true">·</span> Tip: <code>?to=Mandarin.html</code> untuk redirect langsung.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('module-search');
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn[data-category]'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.card[data-category]'));
+      var count = document.getElementById('result-count');
+      var empty = document.getElementById('empty-state');
+      var reset = document.getElementById('reset-search');
+      var activeCategory = 'Semua';
+
+      function normalize(value) {
+        return String(value || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function applyFilter() {
+        var query = normalize(searchInput.value.trim());
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var category = card.getAttribute('data-category');
+          var haystack = normalize(
+            card.getAttribute('data-search') + ' ' +
+            (card.querySelector('h3') ? card.querySelector('h3').textContent : '') + ' ' +
+            (card.querySelector('p') ? card.querySelector('p').textContent : '')
+          );
+          var matchCategory = activeCategory === 'Semua' || category === activeCategory;
+          var matchQuery = !query || haystack.indexOf(query) !== -1;
+          var show = matchCategory && matchQuery;
+          card.hidden = !show;
+          card.style.display = show ? '' : 'none';
+          if (show) visible += 1;
+        });
+
+        count.textContent = visible + ' modul';
+        empty.hidden = visible !== 0;
+      }
+
+      function setCategory(category) {
+        activeCategory = category;
+        buttons.forEach(function (button) {
+          var isActive = button.getAttribute('data-category') === category;
+          button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+        applyFilter();
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          setCategory(button.getAttribute('data-category'));
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+
+      reset.addEventListener('click', function () {
+        searchInput.value = '';
+        setCategory('Semua');
+        searchInput.focus();
+      });
+
+      applyFilter();
     })();
   </script>
 </body>
